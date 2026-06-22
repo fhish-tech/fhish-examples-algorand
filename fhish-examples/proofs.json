@@ -1,0 +1,355 @@
+{
+  "network": "algorand-testnet",
+  "explorer": "https://lora.algokit.io/testnet",
+  "examples": {
+    "01-homomorphic-add": {
+      "title": "Homomorphic addition (5 + 7)",
+      "description": "Encrypt two constants, add the ciphertexts on-chain (symbolic) + off-chain (tfhe), decrypt 12.",
+      "contract": "FheCoprocessor",
+      "appId": 764908551,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908551",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "5JI7LSXOIIOJ37GSKHZP44I2BPBKOJ3PW6ELQRCQ5LSSM3JQERHQ",
+          "url": "https://lora.algokit.io/testnet/transaction/5JI7LSXOIIOJ37GSKHZP44I2BPBKOJ3PW6ELQRCQ5LSSM3JQERHQ"
+        },
+        {
+          "label": "trivialEncrypt(5)",
+          "txId": "QJMD4E33A5GYFFT4FSXHWBJYOVXZKSQ65RDC35KIT5YFCNHGXCHQ",
+          "url": "https://lora.algokit.io/testnet/transaction/QJMD4E33A5GYFFT4FSXHWBJYOVXZKSQ65RDC35KIT5YFCNHGXCHQ"
+        },
+        {
+          "label": "trivialEncrypt(7)",
+          "txId": "YZOWEG63ZYVJC7MPTJJ3NS3U4WBXW7YPU33KG3XS52NFTGAPZHAQ",
+          "url": "https://lora.algokit.io/testnet/transaction/YZOWEG63ZYVJC7MPTJJ3NS3U4WBXW7YPU33KG3XS52NFTGAPZHAQ"
+        },
+        {
+          "label": "fheAdd",
+          "txId": "LNIOVFA3KSNQE6IJ7DDGLVQJABDY6R2XRY5ELKXOWXQI52M5ZMSQ",
+          "url": "https://lora.algokit.io/testnet/transaction/LNIOVFA3KSNQE6IJ7DDGLVQJABDY6R2XRY5ELKXOWXQI52M5ZMSQ"
+        }
+      ],
+      "outputs": {
+        "decrypt(5 + 7)": 12
+      },
+      "status": "ok"
+    },
+    "02-homomorphic-multiply": {
+      "title": "Homomorphic multiply (6 × 7) — e.g. price × qty",
+      "description": "Multiply two encrypted values; decrypt 42.",
+      "contract": "FheCoprocessor",
+      "appId": 764908589,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908589",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "WT5BLBZN6V3XB3AOIDZ2ZPP2JPW7APXDB3Q5BY2TH6TLJUFAO5MA",
+          "url": "https://lora.algokit.io/testnet/transaction/WT5BLBZN6V3XB3AOIDZ2ZPP2JPW7APXDB3Q5BY2TH6TLJUFAO5MA"
+        },
+        {
+          "label": "trivialEncrypt(6)",
+          "txId": "YAKAHHLPXZX3HZRAXZIPR2U3J7VMJTWALC2VEDKXKDIVX64NZ7EQ",
+          "url": "https://lora.algokit.io/testnet/transaction/YAKAHHLPXZX3HZRAXZIPR2U3J7VMJTWALC2VEDKXKDIVX64NZ7EQ"
+        },
+        {
+          "label": "trivialEncrypt(7)",
+          "txId": "SUG3ABDEWUJTSAGIGLCSTWV6ON7I422BRQSFMXE7DRDMG6PIFCOQ",
+          "url": "https://lora.algokit.io/testnet/transaction/SUG3ABDEWUJTSAGIGLCSTWV6ON7I422BRQSFMXE7DRDMG6PIFCOQ"
+        },
+        {
+          "label": "fheMul",
+          "txId": "XMCJOWTSZRSOZA4LPT5VVCKSIEH7H2MZIFUBSXTUQJI2HLFNP3BA",
+          "url": "https://lora.algokit.io/testnet/transaction/XMCJOWTSZRSOZA4LPT5VVCKSIEH7H2MZIFUBSXTUQJI2HLFNP3BA"
+        }
+      ],
+      "outputs": {
+        "decrypt(6 × 7)": 42
+      },
+      "status": "ok"
+    },
+    "03-encrypted-user-input": {
+      "title": "Real encrypted user input (client-side public-key encryption)",
+      "description": "Client encrypts 30 under the gateway public key, uploads it, contract verifies the input handle, then fheAdd(30, 12) = 42.",
+      "contract": "FheCoprocessor",
+      "appId": 764908606,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908606",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "RMYEJUDPRW3IXLBZ7BFKWNV7AZPVDYQWIEYVHO7OC3ACLSLZKOLQ",
+          "url": "https://lora.algokit.io/testnet/transaction/RMYEJUDPRW3IXLBZ7BFKWNV7AZPVDYQWIEYVHO7OC3ACLSLZKOLQ"
+        },
+        {
+          "label": "verifyInput(enc 30)",
+          "txId": "PBI3ALZQ54PYU6KCGN3WCQVYNDBP4EPOVM2W6I7ES2FQICM2OC2Q",
+          "url": "https://lora.algokit.io/testnet/transaction/PBI3ALZQ54PYU6KCGN3WCQVYNDBP4EPOVM2W6I7ES2FQICM2OC2Q"
+        },
+        {
+          "label": "trivialEncrypt(12)",
+          "txId": "E3ZLGWR2GQ6NLMMSOXMA6IZIKHQQMNUGFJMVX7VPVTDQ37KFM3AQ",
+          "url": "https://lora.algokit.io/testnet/transaction/E3ZLGWR2GQ6NLMMSOXMA6IZIKHQQMNUGFJMVX7VPVTDQ37KFM3AQ"
+        },
+        {
+          "label": "fheAdd",
+          "txId": "FREHVCZZLVLTFLC3OR2N6BOKJZANR6ZK442BGR4HSWYUN4SH2PDA",
+          "url": "https://lora.algokit.io/testnet/transaction/FREHVCZZLVLTFLC3OR2N6BOKJZANR6ZK442BGR4HSWYUN4SH2PDA"
+        }
+      ],
+      "outputs": {
+        "decrypt(enc(30) + 12)": 42
+      },
+      "status": "ok"
+    },
+    "04-private-aggregator": {
+      "title": "Confidential aggregation (sum of encrypted inputs)",
+      "description": "Sum [10, 20, 30, 40] homomorphically; decrypt 100. Pattern for private analytics / payroll totals.",
+      "contract": "FheCoprocessor",
+      "appId": 764908655,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908655",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "76VED4VPRPS5ES7AD57WCR2M7NBF7LZDCLRSPP26PH65KJRNGCDQ",
+          "url": "https://lora.algokit.io/testnet/transaction/76VED4VPRPS5ES7AD57WCR2M7NBF7LZDCLRSPP26PH65KJRNGCDQ"
+        },
+        {
+          "label": "trivialEncrypt(10)",
+          "txId": "RL6YK3X46ZUHVVRDI73T7JC6QRTZD6KFNR4OSVGSGMQ2MNNAUN2Q",
+          "url": "https://lora.algokit.io/testnet/transaction/RL6YK3X46ZUHVVRDI73T7JC6QRTZD6KFNR4OSVGSGMQ2MNNAUN2Q"
+        },
+        {
+          "label": "trivialEncrypt(20)",
+          "txId": "4H7L767FUH4XQM6HHAXXPJLKFOCO2LHHDQC2NHI7AUYEILYH5JHQ",
+          "url": "https://lora.algokit.io/testnet/transaction/4H7L767FUH4XQM6HHAXXPJLKFOCO2LHHDQC2NHI7AUYEILYH5JHQ"
+        },
+        {
+          "label": "fheAdd(+20)",
+          "txId": "TB3A7K6OXIBIYMKF5JP3TJTHDGV7GHX5HBRBWKARARVUSZHBLIEQ",
+          "url": "https://lora.algokit.io/testnet/transaction/TB3A7K6OXIBIYMKF5JP3TJTHDGV7GHX5HBRBWKARARVUSZHBLIEQ"
+        },
+        {
+          "label": "trivialEncrypt(30)",
+          "txId": "BELLCNYNZLDHXXRCSCJLGYSGDK4SXH2PEUXMNW4CHCHDQOSYNLXQ",
+          "url": "https://lora.algokit.io/testnet/transaction/BELLCNYNZLDHXXRCSCJLGYSGDK4SXH2PEUXMNW4CHCHDQOSYNLXQ"
+        },
+        {
+          "label": "fheAdd(+30)",
+          "txId": "GUPVODMSMRY7PUPN2F3BC7VI3SUJHG7BMQASN3IFAN557DFFK3PQ",
+          "url": "https://lora.algokit.io/testnet/transaction/GUPVODMSMRY7PUPN2F3BC7VI3SUJHG7BMQASN3IFAN557DFFK3PQ"
+        },
+        {
+          "label": "trivialEncrypt(40)",
+          "txId": "XYLZKRHLFB2GTLXA7WPBL6N7IDGAD35QP4MVYLJ5SQ7AKLDEFPVQ",
+          "url": "https://lora.algokit.io/testnet/transaction/XYLZKRHLFB2GTLXA7WPBL6N7IDGAD35QP4MVYLJ5SQ7AKLDEFPVQ"
+        },
+        {
+          "label": "fheAdd(+40)",
+          "txId": "TJYPODCYZHWW2DBCQWHY6ZSP75QOMCXMUQJYSXULPKB6MYHXIRHA",
+          "url": "https://lora.algokit.io/testnet/transaction/TJYPODCYZHWW2DBCQWHY6ZSP75QOMCXMUQJYSXULPKB6MYHXIRHA"
+        }
+      ],
+      "outputs": {
+        "decrypt(10+20+30+40)": 100
+      },
+      "status": "ok"
+    },
+    "05-sealed-bid-highest": {
+      "title": "Sealed-bid auction — highest encrypted bid wins",
+      "description": "Encrypted bids [45, 80, 30]; fheMax reveals only the winning amount 80.",
+      "contract": "FheCoprocessor",
+      "appId": 764908687,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908687",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "JUDPIHAVBCPIIR3H35DIRRCSLRPVTQ6QRQEX23T4ICE5F5I4QX7Q",
+          "url": "https://lora.algokit.io/testnet/transaction/JUDPIHAVBCPIIR3H35DIRRCSLRPVTQ6QRQEX23T4ICE5F5I4QX7Q"
+        },
+        {
+          "label": "bid(45)",
+          "txId": "XCOZB35TZ65HQQ4L2JUVN6CIGFODD5BWBJMOZGL45AHTBXCN7HMA",
+          "url": "https://lora.algokit.io/testnet/transaction/XCOZB35TZ65HQQ4L2JUVN6CIGFODD5BWBJMOZGL45AHTBXCN7HMA"
+        },
+        {
+          "label": "bid(80)",
+          "txId": "562BLXPUFMYFEXQZZQ3SCRAD5HPLIBBJKDSXW6XRQJVILSWOCDFA",
+          "url": "https://lora.algokit.io/testnet/transaction/562BLXPUFMYFEXQZZQ3SCRAD5HPLIBBJKDSXW6XRQJVILSWOCDFA"
+        },
+        {
+          "label": "fheMax",
+          "txId": "FIL4RLSIVNCRZ7N6TR4GYJY3SMBBIOVZTUYORK562YWE42OCGJLQ",
+          "url": "https://lora.algokit.io/testnet/transaction/FIL4RLSIVNCRZ7N6TR4GYJY3SMBBIOVZTUYORK562YWE42OCGJLQ"
+        },
+        {
+          "label": "bid(30)",
+          "txId": "LGDASFPCADOGQ5GHUAFRMVMAZA75ISTXTQDOWZT6E42T7TJFIJBQ",
+          "url": "https://lora.algokit.io/testnet/transaction/LGDASFPCADOGQ5GHUAFRMVMAZA75ISTXTQDOWZT6E42T7TJFIJBQ"
+        },
+        {
+          "label": "fheMax",
+          "txId": "PYNGT3BDQEVCHWCE3ZPOON6C57JUNHU6EBMA25COBOI5BBGQ4R7A",
+          "url": "https://lora.algokit.io/testnet/transaction/PYNGT3BDQEVCHWCE3ZPOON6C57JUNHU6EBMA25COBOI5BBGQ4R7A"
+        }
+      ],
+      "outputs": {
+        "winning bid": 80
+      },
+      "status": "ok"
+    },
+    "06-lowest-offer": {
+      "title": "Lowest sealed offer (floor price)",
+      "description": "Encrypted offers [45, 80, 30]; fheMin reveals only 30.",
+      "contract": "FheCoprocessor",
+      "appId": 764908715,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908715",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "B3PRP5GG63U7226SLZONJMAPKKMBSMEWAKALFMMFGI2IJEIBMBRA",
+          "url": "https://lora.algokit.io/testnet/transaction/B3PRP5GG63U7226SLZONJMAPKKMBSMEWAKALFMMFGI2IJEIBMBRA"
+        },
+        {
+          "label": "offer(45)",
+          "txId": "LFC2WIZUKXW6WQGHUF5MWBSZAJWPOM5V3V5UMNSWEAI2BQGW5VTA",
+          "url": "https://lora.algokit.io/testnet/transaction/LFC2WIZUKXW6WQGHUF5MWBSZAJWPOM5V3V5UMNSWEAI2BQGW5VTA"
+        },
+        {
+          "label": "offer(80)",
+          "txId": "B7DJ5E66V4FPNA2I4SZOYW35IK4ISS47M7DMLEKIEMKRLZJSLWAQ",
+          "url": "https://lora.algokit.io/testnet/transaction/B7DJ5E66V4FPNA2I4SZOYW35IK4ISS47M7DMLEKIEMKRLZJSLWAQ"
+        },
+        {
+          "label": "fheMin",
+          "txId": "DUE5SIMN2VZ2VBC72ZNHX425YUQKLJLGIQW4U52AIKI4JPOXTICA",
+          "url": "https://lora.algokit.io/testnet/transaction/DUE5SIMN2VZ2VBC72ZNHX425YUQKLJLGIQW4U52AIKI4JPOXTICA"
+        },
+        {
+          "label": "offer(30)",
+          "txId": "76RCIXX6V2W5HQG2OTGD5SD3INKFVX3M4ULSS4YZQJK3334EZO4Q",
+          "url": "https://lora.algokit.io/testnet/transaction/76RCIXX6V2W5HQG2OTGD5SD3INKFVX3M4ULSS4YZQJK3334EZO4Q"
+        },
+        {
+          "label": "fheMin",
+          "txId": "EGH43OOB5OV4PYLUY2CXNHX4ODQ7BIBIOSVNJGNKFELK2MTPWZRQ",
+          "url": "https://lora.algokit.io/testnet/transaction/EGH43OOB5OV4PYLUY2CXNHX4ODQ7BIBIOSVNJGNKFELK2MTPWZRQ"
+        }
+      ],
+      "outputs": {
+        "lowest offer": 30
+      },
+      "status": "ok"
+    },
+    "07-confidential-threshold": {
+      "title": "Confidential threshold check (100 ≥ 50 ?)",
+      "description": "Homomorphic comparison returns an encrypted boolean; decrypt 1 (true). Pattern for \"balance ≥ limit?\" without revealing the balance.",
+      "contract": "FheCoprocessor",
+      "appId": 764908731,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908731",
+      "txns": [
+        {
+          "label": "deploy FheCoprocessor",
+          "txId": "OYQWRYIJBA24Z2CG7Z3SHSRHL7BXWMRAIQTMOF27Q5HFACOPKJFQ",
+          "url": "https://lora.algokit.io/testnet/transaction/OYQWRYIJBA24Z2CG7Z3SHSRHL7BXWMRAIQTMOF27Q5HFACOPKJFQ"
+        },
+        {
+          "label": "trivialEncrypt(100)",
+          "txId": "KWPXKED5A4EAB3OJAV3SENDA22UKGRXVPAFTQ5RVQHTFMK67N6NA",
+          "url": "https://lora.algokit.io/testnet/transaction/KWPXKED5A4EAB3OJAV3SENDA22UKGRXVPAFTQ5RVQHTFMK67N6NA"
+        },
+        {
+          "label": "trivialEncrypt(50)",
+          "txId": "OFTMYI7XBEBKK37QC74EKZ6C55C4MHN55VQK3NDLTNAPXGK76YPA",
+          "url": "https://lora.algokit.io/testnet/transaction/OFTMYI7XBEBKK37QC74EKZ6C55C4MHN55VQK3NDLTNAPXGK76YPA"
+        },
+        {
+          "label": "fheGe",
+          "txId": "K4HKJ2IOXPEE7LCS6JTTXEWX3MLFMEQVNCI2RSL5LYKMDURDYY4Q",
+          "url": "https://lora.algokit.io/testnet/transaction/K4HKJ2IOXPEE7LCS6JTTXEWX3MLFMEQVNCI2RSL5LYKMDURDYY4Q"
+        }
+      ],
+      "outputs": {
+        "decrypt(100 ≥ 50)": 1
+      },
+      "status": "ok"
+    },
+    "08-confidential-token-mint": {
+      "title": "Confidential token — encrypted mint",
+      "description": "Issue 1000 encrypted units; only the holder can decrypt the balance (1000).",
+      "contract": "ConfidentialToken",
+      "appId": 764908759,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908759",
+      "txns": [
+        {
+          "label": "deploy ConfidentialToken",
+          "txId": "NZSA55DLB3HVLYQ5ZWJOZTSNLIJWEUMEPPNKK3ZVM5LPYSRWTDPQ",
+          "url": "https://lora.algokit.io/testnet/transaction/NZSA55DLB3HVLYQ5ZWJOZTSNLIJWEUMEPPNKK3ZVM5LPYSRWTDPQ"
+        },
+        {
+          "label": "mint(1000)",
+          "txId": "CATSD5REQRTQZ7J5OAM4OMC3L4BF7YJ2OLPX7BLGEWSDHTT7UOYA",
+          "url": "https://lora.algokit.io/testnet/transaction/CATSD5REQRTQZ7J5OAM4OMC3L4BF7YJ2OLPX7BLGEWSDHTT7UOYA"
+        }
+      ],
+      "outputs": {
+        "holder balance": 1000
+      },
+      "status": "ok"
+    },
+    "09-confidential-transfer": {
+      "title": "Confidential token — private transfer",
+      "description": "Mint 1000 to alice, transfer an encrypted 250 to bob; decrypt alice 750, bob 250. Amounts never appear on-chain.",
+      "contract": "ConfidentialToken",
+      "appId": 764908762,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908762",
+      "txns": [
+        {
+          "label": "deploy ConfidentialToken",
+          "txId": "FVVF67UNKZUL75GDMLKB7T7VEXRMIP7AJ3LTPW4MKOWDQURMFQ5Q",
+          "url": "https://lora.algokit.io/testnet/transaction/FVVF67UNKZUL75GDMLKB7T7VEXRMIP7AJ3LTPW4MKOWDQURMFQ5Q"
+        },
+        {
+          "label": "mint(1000 to alice)",
+          "txId": "UZQ3G76HKF3SS5QVG5G24NAK2LMH64KI5MZ3WIFZDIEJWAKCPDRQ",
+          "url": "https://lora.algokit.io/testnet/transaction/UZQ3G76HKF3SS5QVG5G24NAK2LMH64KI5MZ3WIFZDIEJWAKCPDRQ"
+        },
+        {
+          "label": "transfer(enc 250 -> bob)",
+          "txId": "HGBYIVIPCQB3XIBYAADWVNEKIZXFBVFC4WAZPKGJWOHS6XJNPQGQ",
+          "url": "https://lora.algokit.io/testnet/transaction/HGBYIVIPCQB3XIBYAADWVNEKIZXFBVFC4WAZPKGJWOHS6XJNPQGQ"
+        }
+      ],
+      "outputs": {
+        "alice balance": 750,
+        "bob balance": 250
+      },
+      "status": "ok"
+    },
+    "10-decryption-acl": {
+      "title": "Per-account decryption ACL",
+      "description": "After minting 500 to the holder, the holder decrypts (500) but an unrelated account is denied on-chain.",
+      "contract": "ConfidentialToken",
+      "appId": 764908837,
+      "appUrl": "https://lora.algokit.io/testnet/application/764908837",
+      "txns": [
+        {
+          "label": "deploy ConfidentialToken",
+          "txId": "EVDJZN5ORREBUBTYFHXCB2VH2ZNRZWOZTNHXBITWFFAMOL7NKSWA",
+          "url": "https://lora.algokit.io/testnet/transaction/EVDJZN5ORREBUBTYFHXCB2VH2ZNRZWOZTNHXBITWFFAMOL7NKSWA"
+        },
+        {
+          "label": "mint(500)",
+          "txId": "KXEIAGSDO7G6HUQK2OZ6KKC4IOHBXULUI5VFSPWR4R6MTA34GBGQ",
+          "url": "https://lora.algokit.io/testnet/transaction/KXEIAGSDO7G6HUQK2OZ6KKC4IOHBXULUI5VFSPWR4R6MTA34GBGQ"
+        }
+      ],
+      "outputs": {
+        "owner decrypts": 500,
+        "stranger denied": "yes"
+      },
+      "status": "ok"
+    }
+  },
+  "deployer": "2LLWYTVVWGWU72FIOAZWURYHZK36M7LECKYKIZKU754T32YD4PCK536BAA",
+  "generatedAtNote": "timestamps added when this file is finalized"
+}

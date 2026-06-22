@@ -1,0 +1,22 @@
+{
+  "name": "fhish-examples",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Confidential-dApp examples for fhish on Algorand — deployed to TestNet with txn proofs",
+  "scripts": {
+    "examples": "tsx src/run.ts",
+    "gen-readme": "tsx src/gen-readme.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@algorandfoundation/algokit-utils": "^9.2.0",
+    "algosdk": "^3.0.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

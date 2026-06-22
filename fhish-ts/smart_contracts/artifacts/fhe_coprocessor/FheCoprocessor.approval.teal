@@ -1,0 +1,1356 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 2 1 31
+    bytecblock 0x151f7c75 "a"
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:162
+    // export class FheCoprocessor extends FheLib {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@24
+    txn OnCompletion
+    !
+    assert // OnCompletion must be NoOp
+    txn ApplicationID
+    assert
+    pushbytess 0x5dce08f2 0x29254902 0xd9babc1f 0x812c20e2 0x0ab46e97 0xda9f87ff 0x33fd1f9e 0xd4df0a0a 0x50f91160 0x3b61f6e5 0x3c6e257e 0x22c6e345 0xb9ba6bc4 0xbf54ce46 0xbc151d0e 0xfbe3b74d 0x9ddc6347 // method "trivialEncrypt(uint64,uint64)byte[]", method "verifyInput(byte[],byte[],uint64)byte[]", method "fheAdd(byte[],byte[])byte[]", method "fheSub(byte[],byte[])byte[]", method "fheMul(byte[],byte[])byte[]", method "fheEq(byte[],byte[])byte[]", method "fheNe(byte[],byte[])byte[]", method "fheLt(byte[],byte[])byte[]", method "fheLe(byte[],byte[])byte[]", method "fheGt(byte[],byte[])byte[]", method "fheGe(byte[],byte[])byte[]", method "fheMin(byte[],byte[])byte[]", method "fheMax(byte[],byte[])byte[]", method "select(byte[],byte[],byte[])byte[]", method "allow(byte[],address)void", method "isAllowed(byte[],address)bool", method "getHandleType(byte[])uint64"
+    txna ApplicationArgs 0
+    match trivialEncrypt verifyInput fheAdd fheSub fheMul fheEq fheNe fheLt fheLe fheGt fheGe fheMin fheMax select allow isAllowed getHandleType
+    err
+
+main___algots__.defaultCreate@24:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:162
+    // export class FheCoprocessor extends FheLib {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    assert // OnCompletion must be NoOp && can only call when creating
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.trivialEncrypt[routing]() -> void:
+trivialEncrypt:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:163
+    // public trivialEncrypt(value: uint64, ctType: uint64): bytes {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:94
+    // const pre: bytes = op.itob(OP_TRIVIAL).concat(op.itob(value)).concat(op.itob(ctType))
+    pushint 200 // 200
+    itob
+    uncover 3
+    itob
+    concat
+    dig 1
+    itob
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:95
+    // const handle = this.makeHandle(pre, ctType)
+    swap
+    callsub makeHandle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:96
+    // emit('TrivialEncrypt', value, ctType, handle)
+    dup
+    len
+    itob
+    extract 6 2
+    dig 1
+    concat
+    uncover 3
+    uncover 3
+    concat
+    pushbytes 0x0012
+    concat
+    dig 1
+    concat
+    pushbytes 0xd80d5ce1 // method "TrivialEncrypt(uint64,uint64,byte[])"
+    swap
+    concat
+    log
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:165
+    // this.grant(r, Txn.sender)
+    txn Sender
+    uncover 2
+    swap
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:163
+    // public trivialEncrypt(value: uint64, ctType: uint64): bytes {
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.verifyInput[routing]() -> void:
+verifyInput:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:169
+    // public verifyInput(inputHandle: bytes, proof: bytes, ctType: uint64): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    dig 1
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 3
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:101
+    // assert(inputHandle.length === HANDLE_LEN, 'handle must be 32 bytes')
+    dup
+    len
+    pushint 32 // 32
+    ==
+    assert // handle must be 32 bytes
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:103
+    // emit('VerifyInput', inputHandle, Txn.sender, inputHandle)
+    txn Sender
+    pushint 36 // 36
+    uncover 3
+    +
+    pushbytes 0x0024
+    uncover 2
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    dig 2
+    concat
+    dig 2
+    concat
+    pushbytes 0x55ecf581 // method "VerifyInput(byte[],address,byte[])"
+    swap
+    concat
+    log
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:171
+    // this.grant(r, Txn.sender)
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:169
+    // public verifyInput(inputHandle: bytes, proof: bytes, ctType: uint64): bytes {
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheAdd[routing]() -> void:
+fheAdd:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:185
+    // public fheAdd(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:186
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 1
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:124
+    // return this.binaryOpImpl(OP_ADD, lhs, rhs, Uint64(0), this.handleType(lhs))
+    intc_2 // 1
+    uncover 3
+    uncover 3
+    intc_0 // 0
+    uncover 4
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:185
+    // public fheAdd(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheSub[routing]() -> void:
+fheSub:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:189
+    // public fheSub(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:190
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 1
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:127
+    // return this.binaryOpImpl(OP_SUB, lhs, rhs, Uint64(0), this.handleType(lhs))
+    intc_1 // 2
+    uncover 3
+    uncover 3
+    intc_0 // 0
+    uncover 4
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:189
+    // public fheSub(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheMul[routing]() -> void:
+fheMul:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:193
+    // public fheMul(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:194
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 1
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:130
+    // return this.binaryOpImpl(OP_MUL, lhs, rhs, Uint64(0), this.handleType(lhs))
+    pushint 3 // 3
+    uncover 3
+    uncover 3
+    intc_0 // 0
+    uncover 4
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:193
+    // public fheMul(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheEq[routing]() -> void:
+fheEq:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:197
+    // public fheEq(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:198
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:145
+    // return this.binaryOpImpl(OP_EQ, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 4 // 4
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:197
+    // public fheEq(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheNe[routing]() -> void:
+fheNe:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:201
+    // public fheNe(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:202
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:148
+    // return this.binaryOpImpl(OP_NE, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 5 // 5
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:201
+    // public fheNe(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheLt[routing]() -> void:
+fheLt:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:205
+    // public fheLt(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:206
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:139
+    // return this.binaryOpImpl(OP_LT, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 6 // 6
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:205
+    // public fheLt(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheLe[routing]() -> void:
+fheLe:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:209
+    // public fheLe(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:210
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:142
+    // return this.binaryOpImpl(OP_LE, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 7 // 7
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:209
+    // public fheLe(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheGt[routing]() -> void:
+fheGt:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:213
+    // public fheGt(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:214
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:136
+    // return this.binaryOpImpl(OP_GT, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 8 // 8
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:213
+    // public fheGt(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheGe[routing]() -> void:
+fheGe:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:217
+    // public fheGe(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:218
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:133
+    // return this.binaryOpImpl(OP_GE, lhs, rhs, Uint64(0), T_EBOOL)
+    pushint 9 // 9
+    cover 2
+    intc_0 // 0
+    dup
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:217
+    // public fheGe(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheMin[routing]() -> void:
+fheMin:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:221
+    // public fheMin(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:222
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 1
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:151
+    // return this.binaryOpImpl(OP_MIN, lhs, rhs, Uint64(0), this.handleType(lhs))
+    pushint 11 // 11
+    uncover 3
+    uncover 3
+    intc_0 // 0
+    uncover 4
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:221
+    // public fheMin(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.fheMax[routing]() -> void:
+fheMax:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:225
+    // public fheMax(lhs: bytes, rhs: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:226
+    // this.requireOperands(lhs, rhs)
+    dup2
+    callsub requireOperands
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 1
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:154
+    // return this.binaryOpImpl(OP_MAX, lhs, rhs, Uint64(0), this.handleType(lhs))
+    pushint 12 // 12
+    uncover 3
+    uncover 3
+    intc_0 // 0
+    uncover 4
+    callsub binaryOpImpl
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    dup
+    txn Sender
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:225
+    // public fheMax(lhs: bytes, rhs: bytes): bytes {
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.select[routing]() -> void:
+select:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:230
+    // public select(cond: bytes, ifTrue: bytes, ifFalse: bytes): bytes {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    dig 1
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    dig 1
+    extract 2 0
+    txna ApplicationArgs 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    dig 1
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    dig 6
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:231
+    // assert(this.aclAllowed(cond, Txn.sender), 'sender not allowed on cond handle')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:231
+    // assert(this.aclAllowed(cond, Txn.sender), 'sender not allowed on cond handle')
+    assert // sender not allowed on cond handle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    dig 3
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:232
+    // assert(this.aclAllowed(ifTrue, Txn.sender), 'sender not allowed on ifTrue handle')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:232
+    // assert(this.aclAllowed(ifTrue, Txn.sender), 'sender not allowed on ifTrue handle')
+    assert // sender not allowed on ifTrue handle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    dup
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:233
+    // assert(this.aclAllowed(ifFalse, Txn.sender), 'sender not allowed on ifFalse handle')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:233
+    // assert(this.aclAllowed(ifFalse, Txn.sender), 'sender not allowed on ifFalse handle')
+    assert // sender not allowed on ifFalse handle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    dig 3
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:116
+    // const pre: bytes = op.itob(OP_SELECT).concat(cond).concat(ifTrue).concat(ifFalse)
+    pushint 10 // 10
+    itob
+    uncover 8
+    concat
+    uncover 5
+    concat
+    uncover 2
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:117
+    // const result = this.makeHandle(pre, resultType)
+    swap
+    callsub makeHandle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:118
+    // emit('FheSelect', cond, ifTrue, ifFalse, result)
+    dup
+    len
+    itob
+    extract 6 2
+    dig 1
+    concat
+    pushint 8 // 8
+    uncover 7
+    +
+    dup
+    itob
+    extract 6 2
+    pushbytes 0x0008
+    swap
+    concat
+    swap
+    uncover 6
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    uncover 4
+    +
+    itob
+    extract 6 2
+    concat
+    uncover 5
+    concat
+    uncover 4
+    concat
+    uncover 3
+    concat
+    dig 1
+    concat
+    pushbytes 0x9a028e4c // method "FheSelect(byte[],byte[],byte[],byte[])"
+    swap
+    concat
+    log
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:181
+    // this.grant(opResult, Txn.sender)
+    txn Sender
+    uncover 2
+    swap
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:230
+    // public select(cond: bytes, ifTrue: bytes, ifFalse: bytes): bytes {
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.allow[routing]() -> void:
+allow:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:238
+    // public allow(handle: bytes, account: Account): void {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    dup
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 32 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    dig 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:239
+    // assert(this.aclAllowed(handle, Txn.sender), 'only an allowed account can delegate access')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:239
+    // assert(this.aclAllowed(handle, Txn.sender), 'only an allowed account can delegate access')
+    assert // only an allowed account can delegate access
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:240
+    // this.grant(handle, account)
+    swap
+    dig 1
+    callsub grant
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:241
+    // emit('Allow', handle, account)
+    pushbytes 0x0022
+    swap
+    concat
+    swap
+    concat
+    pushbytes 0xcd209763 // method "Allow(byte[],address)"
+    swap
+    concat
+    log
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:238
+    // public allow(handle: bytes, account: Account): void {
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.isAllowed[routing]() -> void:
+isAllowed:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:244
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 32 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:244
+    // @abimethod({ readonly: true })
+    pushbytes 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.getHandleType[routing]() -> void:
+getHandleType:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:249
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_1 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:73
+    // return op.getByte(handle, 31)
+    intc_3 // 31
+    getbyte
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:249
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheCoprocessor.requireOperands(lhs: bytes, rhs: bytes) -> void:
+requireOperands:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:175
+    // private requireOperands(lhs: bytes, rhs: bytes): void {
+    proto 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    frame_dig -2
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:176
+    // assert(this.aclAllowed(lhs, Txn.sender), 'sender not allowed on lhs handle')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:176
+    // assert(this.aclAllowed(lhs, Txn.sender), 'sender not allowed on lhs handle')
+    assert // sender not allowed on lhs handle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    frame_dig -1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:177
+    // assert(this.aclAllowed(rhs, Txn.sender), 'sender not allowed on rhs handle')
+    txn Sender
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:83
+    // return this.acl(this.aclKey(handle, account)).exists
+    box_len
+    bury 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:177
+    // assert(this.aclAllowed(rhs, Txn.sender), 'sender not allowed on rhs handle')
+    assert // sender not allowed on rhs handle
+    retsub
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheLib.makeHandle(preimage: bytes, ctType: uint64) -> bytes:
+makeHandle:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:66
+    // protected makeHandle(preimage: bytes, ctType: uint64): bytes {
+    proto 2 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:67
+    // const h: bytes = op.sha256(preimage)
+    frame_dig -2
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:68
+    // return h.slice(0, 31).concat(op.itob(ctType).slice(7, 8))
+    substring 0 31
+    frame_dig -1
+    itob
+    substring 7 8
+    concat
+    retsub
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheLib.grant(handle: bytes, account: bytes) -> void:
+grant:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:87
+    // protected grant(handle: bytes, account: Account): void {
+    proto 2 0
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:79
+    // return op.sha256(handle.concat(account.bytes))
+    frame_dig -2
+    frame_dig -1
+    concat
+    sha256
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:63
+    // acl = BoxMap<bytes, uint64>({ keyPrefix: 'a' })
+    bytec_1 // "a"
+    swap
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:88
+    // this.acl(this.aclKey(handle, account)).value = Uint64(1)
+    intc_2 // 1
+    itob
+    box_put
+    retsub
+
+
+// smart_contracts/fhe_coprocessor/contract.algo.ts::FheLib.binaryOpImpl(opcode: uint64, lhs: bytes, rhs: bytes, scalar: uint64, resultType: uint64) -> bytes:
+binaryOpImpl:
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:107
+    // protected binaryOpImpl(opcode: uint64, lhs: bytes, rhs: bytes, scalar: uint64, resultType: uint64): bytes {
+    proto 5 1
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:108
+    // const pre: bytes = op.itob(opcode).concat(lhs).concat(rhs).concat(op.itob(scalar))
+    frame_dig -5
+    itob
+    dup
+    frame_dig -4
+    concat
+    frame_dig -3
+    concat
+    frame_dig -2
+    itob
+    swap
+    dig 1
+    concat
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:109
+    // const result = this.makeHandle(pre, resultType)
+    frame_dig -1
+    callsub makeHandle
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:110
+    // emit('FheOp', opcode, lhs, rhs, scalar, result)
+    frame_dig -4
+    len
+    itob
+    extract 6 2
+    frame_dig -4
+    concat
+    frame_dig -3
+    len
+    itob
+    extract 6 2
+    frame_dig -3
+    concat
+    dig 2
+    len
+    itob
+    extract 6 2
+    dig 3
+    concat
+    uncover 5
+    pushbytes 0x0016
+    concat
+    dig 3
+    len
+    pushint 22 // 22
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 3
+    len
+    uncover 2
+    +
+    swap
+    uncover 6
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x472b21f3 // method "FheOp(uint64,byte[],byte[],uint64,byte[])"
+    swap
+    concat
+    log
+    // smart_contracts/fhe_coprocessor/contract.algo.ts:111
+    // return result
+    retsub

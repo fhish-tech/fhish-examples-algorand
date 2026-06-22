@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.testnet.example
+.fhe-keys/
+*.log
+dist/

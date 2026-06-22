@@ -1,0 +1,30 @@
+{
+  "name": "fhish-offchain",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Off-chain FHE coprocessor, gateway, relayer & SDK for fhish on Algorand (real tfhe via fhish-wasm)",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "gateway": "tsx src/server.ts",
+    "fhe-selftest": "tsx src/selftest.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@algorandfoundation/algokit-utils": "^9.2.0",
+    "algosdk": "^3.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "fhish-wasm": "file:./vendor/fhish-wasm",
+    "js-sha512": "^0.9.0",
+    "undici": "^8.5.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.9"
+  }
+}
